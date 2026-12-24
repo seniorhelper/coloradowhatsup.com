@@ -46,9 +46,9 @@
   --paper-3:#D9DED2;
   --ink:#14202B;
   --ink-2:#3D4A55;
-  --ink-3:#6B7681;
-  --contour:#A8703B;
-  --hydro:#2C6E9E;
+  --ink-3:#56606A;
+  --contour:#85552A;
+  --hydro:#26608A;
   --forest:#3F6B45;
   --flag-red:#C22032;
   --gold:#E8A33D;
@@ -1176,7 +1176,11 @@ a.card:hover{background:var(--paper-2)}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TDDZ6MSPQV');</script>
 <script>(function(){function s(n,p){try{gtag('event',n,p)}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)s('phone_click',{phone_number:a.getAttribute('href').slice(4),link_text:(a.textContent||'').trim().slice(0,60)})},true);document.addEventListener('submit',function(e){var f=e.target;if(!f||f.getAttribute('role')==='search'||/search/i.test(f.id+' '+f.className+' '+(f.action||'')))return;var id=f.id||f.getAttribute('name')||f.className||'form';if(/estimat|calc/i.test(id+' '+(f.action||'')))s('estimator_use',{form_id:id});s('generate_lead',{form_id:id})},true);window.etAB=function(n,v){var k='etab_'+n,x;try{x=localStorage.getItem(k)}catch(e){}if(!x||v.indexOf(x)<0){x=v[Math.floor(Math.random()*v.length)];try{localStorage.setItem(k,x)}catch(e){}}s('ab_view',{experiment:n,variant:x});try{gtag('set','user_properties',{['ab_'+n]:x})}catch(e){}document.documentElement.setAttribute('data-ab-'+n,x);return x}})();</script>
 <script src="/lead-send.js" defer></script>
-</head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/install.js" defer></script>
+<style>/* readability */main p a:not([class]),main li a:not([class]),footer p a:not([class]){text-decoration:underline;text-underline-offset:2px}</style></head>
 <body>
 <div class="topo-bg" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to main content</a>
@@ -1797,6 +1801,7 @@ a.card:hover{background:var(--paper-2)}
       <span><a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; Site by <a href="https://eyetoad.com/" rel="nofollow">Eye To Ad Media</a></span>
     </div>
   </div>
+<div class="site-util" style="padding:14px 16px;text-align:center;font-size:14px;line-height:1.6"><a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/accessibility/">Accessibility</a></div>
 </footer>
 
 <script>
@@ -1989,7 +1994,7 @@ a.card:hover{background:var(--paper-2)}
 })();
 </script>
 <script>
-/* Lead form: FormSubmit AJAX, address assembled at runtime */
+/* Lead form: sends to our own lead server */
 (function(){
   document.querySelectorAll('a.eml[data-a]').forEach(function(a){
     var e = atob(a.getAttribute('data-a')) + String.fromCharCode(64) + atob(a.getAttribute('data-b'));
@@ -2019,7 +2024,7 @@ a.card:hover{background:var(--paper-2)}
     }
     if(btn){ btn.disabled = true; btn.textContent = 'Sending\u2026'; }
     var data = new FormData(form);
-    fetch('https://formsubmit.co/ajax/' + addr(), {method:'POST', headers:{Accept:'application/json'}, body:data})
+    fetch('https://clients.eyetoad.com/lead/send.php', {method:'POST', headers:{Accept:'application/json'}, body:data})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(j){
         if(j && (j.success === false || j.success === 'false')) throw 0;

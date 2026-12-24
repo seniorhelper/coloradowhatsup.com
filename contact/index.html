@@ -91,7 +91,11 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TDDZ6MSPQV');</script>
 <script>(function(){function s(n,p){try{gtag('event',n,p)}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)s('phone_click',{phone_number:a.getAttribute('href').slice(4),link_text:(a.textContent||'').trim().slice(0,60)})},true);document.addEventListener('submit',function(e){var f=e.target;if(!f||f.getAttribute('role')==='search'||/search/i.test(f.id+' '+f.className+' '+(f.action||'')))return;var id=f.id||f.getAttribute('name')||f.className||'form';if(/estimat|calc/i.test(id+' '+(f.action||'')))s('estimator_use',{form_id:id});s('generate_lead',{form_id:id})},true);window.etAB=function(n,v){var k='etab_'+n,x;try{x=localStorage.getItem(k)}catch(e){}if(!x||v.indexOf(x)<0){x=v[Math.floor(Math.random()*v.length)];try{localStorage.setItem(k,x)}catch(e){}}s('ab_view',{experiment:n,variant:x});try{gtag('set','user_properties',{['ab_'+n]:x})}catch(e){}document.documentElement.setAttribute('data-ab-'+n,x);return x}})();</script>
 <script src="/lead-send.js" defer></script>
-</head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/install.js" defer></script>
+<style>/* readability */main p a:not([class]),main li a:not([class]),footer p a:not([class]){text-decoration:underline;text-underline-offset:2px}</style></head>
 <body>
 <div class="topo-bg" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to main content</a>
@@ -173,7 +177,7 @@
     <div class="fld"><label for="f_msg">Message</label><textarea id="f_msg" name="Message" required></textarea></div>
     <button type="submit" class="fsub">Send Message</button>
     <p class="fmsg" id="fMsg" role="status" aria-live="polite"></p>
-    <p class="fnote">Prefer email? Write to <a class="eml" data-a="aW5mbw==" data-b="ZXlldG9hZC5jb20=" href="#form">info [at] eyetoad.com</a>. Messages sent through this form are delivered by FormSubmit; see our <a href="/privacy/">privacy policy</a>.</p>
+    <p class="fnote">Prefer email? Write to <a class="eml" data-a="aW5mbw==" data-b="ZXlldG9hZC5jb20=" href="#form">info [at] eyetoad.com</a>. Form messages go straight to our own lead server, not to a third-party form service. See our <a href="/privacy/">privacy policy</a>.</p>
   </form>
 </div>
     </div>
@@ -258,11 +262,12 @@
       <span><a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; Site by <a href="https://eyetoad.com/" rel="nofollow">Eye To Ad Media</a></span>
     </div>
   </div>
+<div class="site-util" style="padding:14px 16px;text-align:center;font-size:14px;line-height:1.6"><a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/accessibility/">Accessibility</a></div>
 </footer>
 
 <script src="/assets/site.js"></script>
 <script>
-/* Contact form: FormSubmit AJAX, address assembled at runtime */
+/* Contact form: sends to our own lead server */
 (function(){
   function addr(el){ return atob(el.getAttribute('data-a')) + String.fromCharCode(64) + atob(el.getAttribute('data-b')); }
   document.querySelectorAll('a.eml[data-a]').forEach(function(a){ var e = addr(a); a.href = 'mailto:' + e; a.textContent = e; });
@@ -283,7 +288,7 @@
       if(!v || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))){ show(false, 'Please fill in every required field.'); el.focus(); return; }
     }
     if(btn){ btn.disabled = true; btn.textContent = 'Sending…'; }
-    fetch('https://formsubmit.co/ajax/' + addr(form), {method:'POST', headers:{Accept:'application/json'}, body:new FormData(form)})
+    fetch('https://clients.eyetoad.com/lead/send.php', {method:'POST', headers:{Accept:'application/json'}, body:new FormData(form)})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(j){ if(j && (j.success === false || j.success === 'false')) throw 0; show(true, 'Thanks, your message was sent.'); form.reset(); })
       .catch(function(){ show(false, 'That did not go through. Please email ' + addr(form) + ' instead.'); })
